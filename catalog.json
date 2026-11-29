@@ -1,0 +1,203 @@
+{
+  "version": "2.0",
+  "juegos": [
+    {
+      "id": "gta5",
+      "nombre": "Grand Theft Auto V",
+      "icon": "🚗",
+      "regiones": {
+        "USA": {
+          "cusa": "CUSA00419",
+          "mods": [
+            {
+              "id": "lotus_148_usa",
+              "nombre": "Lotus Menu",
+              "version": "latest",
+              "gta_version": "GTA V 1.48",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00419",
+              "activar_con": "R1 + Square",
+              "descripcion": "Mod menu clasico para GTA V PS4 USA. Por 0x199, portado a GoldenHEN por illusion0001.",
+              "url": "https://github.com/illusion0001/PS4-GTAV-Lotus-SPRX-Release/releases/latest/download/gtaPayload_148.sprx",
+              "fuente": "https://github.com/illusion0001/PS4-GTAV-Lotus-SPRX-Release",
+              "instalado": false,
+              "archivo": "gtaPayload_148.sprx"
+            },
+            {
+              "id": "lotus_127_usa",
+              "nombre": "Lotus Menu (v1.27)",
+              "version": "latest",
+              "gta_version": "GTA V 1.27",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00419",
+              "activar_con": "R1 + Square",
+              "descripcion": "Version de Lotus para GTA V 1.27 en PS4 USA.",
+              "url": "https://github.com/illusion0001/PS4-GTAV-Lotus-SPRX-Release/releases/latest/download/gtaPayload_127.sprx",
+              "fuente": "https://github.com/illusion0001/PS4-GTAV-Lotus-SPRX-Release",
+              "instalado": false,
+              "archivo": "gtaPayload_127.sprx"
+            },
+            {
+              "id": "hempus_172_usa",
+              "nombre": "Hempus 1.72",
+              "version": "1.72",
+              "gta_version": "GTA V 1.72 / FW 13.52",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00419",
+              "activar_con": "L3 + R1",
+              "descripcion": "God Mode, dinero infinito, spawn de vehiculos, control del clima. FW 13.52. Descarga manual via fuente.",
+              "url": "",
+              "fuente": "https://xhardhempus.net/gta-5-ps4-mod-menu-hempus-gta-5-mods/",
+              "instalado": false,
+              "archivo": "hempus_172.sprx"
+            },
+            {
+              "id": "bleak_172_usa",
+              "nombre": "Bleak 1.72",
+              "version": "1.72",
+              "gta_version": "GTA V 1.72 / FW 13.52",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00419",
+              "activar_con": "",
+              "descripcion": "Mod menu con interfaz oscura y limpia. FW 13.52.",
+              "url": "",
+              "fuente": "https://xhardhempus.net/gta-5-ps4-mod-menu-bleak-gta-5-mods/",
+              "instalado": false,
+              "archivo": "bleak_172.sprx"
+            },
+            {
+              "id": "biohazard_172_usa",
+              "nombre": "Biohazard 1.72",
+              "version": "1.72",
+              "gta_version": "GTA V 1.72 / FW 13.52",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00419",
+              "activar_con": "",
+              "descripcion": "Tematica zombie/biohazard. FW 13.52.",
+              "url": "",
+              "fuente": "https://xhardhempus.net/gta-5-ps4-mod-menu-biohazard-gta-5-mods/",
+              "instalado": false,
+              "archivo": "biohazard_172.sprx"
+            }
+          ]
+        },
+        "EUR": {
+          "cusa": "CUSA00411",
+          "mods": [
+            {
+              "id": "aleksa_menu_eur",
+              "nombre": "GTA V GoldHEN Menu",
+              "version": "1.0.0",
+              "gta_version": "GTA V v01.55",
+              "tipo": "prx",
+              "plugin_cusa": "CUSA00411",
+              "activar_con": "L1 + D-Pad Derecha",
+              "descripcion": "Mod menu Story Mode hecho especificamente para GoldenHEN Plugin Loader. Version EUR del juego. FW 13.02.",
+              "url": "https://github.com/aleksa2137/GTA5-PS4-ModMenu/releases/download/v1.0.0/gtav_menu.prx",
+              "fuente": "https://github.com/aleksa2137/GTA5-PS4-ModMenu",
+              "instalado": false,
+              "archivo": "gtav_menu_eur.prx"
+            },
+            {
+              "id": "hempus_172_eur",
+              "nombre": "Hempus 1.72 (EUR)",
+              "version": "1.72",
+              "gta_version": "GTA V 1.72 / FW 13.52",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00411",
+              "activar_con": "L3 + R1",
+              "descripcion": "God Mode, dinero, vehiculos, clima. FW 13.52. Version EUR. Descarga manual via fuente.",
+              "url": "",
+              "fuente": "https://xhardhempus.net/gta-5-ps4-mod-menu-hempus-gta-5-mods/",
+              "instalado": false,
+              "archivo": "hempus_172_eur.sprx"
+            },
+            {
+              "id": "deadly_172_eur",
+              "nombre": "Deadly 1.72 (EUR)",
+              "version": "1.72",
+              "gta_version": "GTA V 1.72 / FW 13.52",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00411",
+              "activar_con": "",
+              "descripcion": "Mod menu popular. FW 13.52. Version EUR.",
+              "url": "",
+              "fuente": "https://xhardhempus.net/gta-5-ps4-mod-menu-deadly-gta-5-mods/",
+              "instalado": false,
+              "archivo": "deadly_172_eur.sprx"
+            }
+          ]
+        },
+        "JPN": {
+          "cusa": "CUSA00419",
+          "nota": "Japon usa el mismo CUSA que USA en GTA V. Verifica tu version antes de instalar.",
+          "mods": [
+            {
+              "id": "lotus_148_jpn",
+              "nombre": "Lotus Menu (JPN/AS)",
+              "version": "latest",
+              "gta_version": "GTA V 1.48",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00419",
+              "activar_con": "R1 + Square",
+              "descripcion": "Mismo mod que USA. GTA V en Japon/Asia usa CUSA00419. Verifica con el codigo de tu disco/digital.",
+              "url": "https://github.com/illusion0001/PS4-GTAV-Lotus-SPRX-Release/releases/latest/download/gtaPayload_148.sprx",
+              "fuente": "https://github.com/illusion0001/PS4-GTAV-Lotus-SPRX-Release",
+              "instalado": false,
+              "archivo": "gtaPayload_148_jpn.sprx"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rdr2",
+      "nombre": "Red Dead Redemption 2",
+      "icon": "🤠",
+      "regiones": {
+        "USA": {
+          "cusa": "CUSA08519",
+          "mods": [
+            {
+              "id": "havana_rdr2_usa",
+              "nombre": "Havana Mod Menu",
+              "version": "1.20",
+              "gta_version": "RDR2 1.32",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA08519",
+              "activar_con": "R1 + Square",
+              "descripcion": "Mod menu para RDR2 en PS4. Por 0x199, portado a GoldenHEN por illusion0001. Requires RDR2 update 1.29 o 1.32.",
+              "url": "https://github.com/illusion0001/PS4-RDR2-Havana-Mod-Menu-Releases/releases/latest/download/rdr3Payload_132.sprx",
+              "fuente": "https://github.com/illusion0001/PS4-RDR2-Havana-Mod-Menu-Releases",
+              "instalado": false,
+              "archivo": "rdr3Payload_132.sprx"
+            }
+          ]
+        },
+        "EUR": {
+          "cusa": "CUSA08529",
+          "mods": [
+            {
+              "id": "havana_rdr2_eur",
+              "nombre": "Havana Mod Menu (EUR)",
+              "version": "1.20",
+              "gta_version": "RDR2 1.32",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA08529",
+              "activar_con": "R1 + Square",
+              "descripcion": "Mod menu para RDR2 en PS4 EUR. R1+Square para abrir. Verifica tu version del juego.",
+              "url": "https://github.com/illusion0001/PS4-RDR2-Havana-Mod-Menu-Releases/releases/latest/download/rdr3Payload_132.sprx",
+              "fuente": "https://github.com/illusion0001/PS4-RDR2-Havana-Mod-Menu-Releases",
+              "instalado": false,
+              "archivo": "rdr3Payload_132_eur.sprx"
+            }
+          ]
+        },
+        "JPN": {
+          "cusa": "CUSA08519",
+          "mods": []
+        }
+      }
+    }
+  ]
+}

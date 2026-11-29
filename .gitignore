@@ -1,0 +1,10 @@
+downloads/
+__pycache__/
+*.pyc
+*.pyo
+config.json
+dist/
+build/
+*.spec
+.DS_Store
+Thumbs.db
