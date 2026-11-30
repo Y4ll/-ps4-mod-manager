@@ -1,5 +1,15 @@
 {
-  "version": "2.0",
+  "version": "3.0",
+  "ultima_actualizacion": "2026-11-29",
+  "fuentes": [
+    "https://github.com/illusion0001/PS4-GTAV-Lotus-SPRX-Release",
+    "https://github.com/aleksa2137/GTA5-PS4-ModMenu",
+    "https://github.com/illusion0001/PS4-RDR2-Havana-Mod-Menu-Releases",
+    "https://whatwhatboy.com/console/mods/ps4/gta5/",
+    "https://whatwhatboy.com/console/mods/ps4/rdr2/",
+    "https://github.com/chronoss09/GoldHen-Cheats-PKG",
+    "https://github.com/GoldHEN/GoldHEN_Plugins_Repository"
+  ],
   "juegos": [
     {
       "id": "gta5",
@@ -12,12 +22,12 @@
             {
               "id": "lotus_148_usa",
               "nombre": "Lotus Menu",
-              "version": "latest",
+              "version": "1.48",
               "gta_version": "GTA V 1.48",
               "tipo": "sprx",
               "plugin_cusa": "CUSA00419",
               "activar_con": "R1 + Square",
-              "descripcion": "Mod menu clasico para GTA V PS4 USA. Por 0x199, portado a GoldenHEN por illusion0001.",
+              "descripcion": "Mod menu clasico para GTA V PS4 USA. Por 0x199, portado a GoldenHEN por illusion0001. God Mode, dinero, spawn vehiculos, teletransporte.",
               "url": "https://github.com/illusion0001/PS4-GTAV-Lotus-SPRX-Release/releases/latest/download/gtaPayload_148.sprx",
               "fuente": "https://github.com/illusion0001/PS4-GTAV-Lotus-SPRX-Release",
               "instalado": false,
@@ -25,8 +35,8 @@
             },
             {
               "id": "lotus_127_usa",
-              "nombre": "Lotus Menu (v1.27)",
-              "version": "latest",
+              "nombre": "Lotus Menu (1.27)",
+              "version": "1.27",
               "gta_version": "GTA V 1.27",
               "tipo": "sprx",
               "plugin_cusa": "CUSA00419",
@@ -36,6 +46,146 @@
               "fuente": "https://github.com/illusion0001/PS4-GTAV-Lotus-SPRX-Release",
               "instalado": false,
               "archivo": "gtaPayload_127.sprx"
+            },
+            {
+              "id": "velora_157_usa",
+              "nombre": "Velora Menu 1.5",
+              "version": "1.5",
+              "gta_version": "GTA V 1.57",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00419",
+              "activar_con": "",
+              "descripcion": "Menu premium con interfaz limpia. Compatible con CUSA00419 y CUSA00411. Version standalone para GTA V 1.57.",
+              "url": "",
+              "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
+              "instalado": false,
+              "archivo": "velora_1.5.sprx"
+            },
+            {
+              "id": "crystalis_157_usa",
+              "nombre": "Crystalis",
+              "version": "1.57",
+              "gta_version": "GTA V 1.57",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00419",
+              "activar_con": "",
+              "descripcion": "Mod menu con diseño cristalino. Compatible USA y EUR. GTA V 1.57.",
+              "url": "",
+              "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
+              "instalado": false,
+              "archivo": "crystalis_157.sprx"
+            },
+            {
+              "id": "synapse_157_usa",
+              "nombre": "Synapse",
+              "version": "1.57",
+              "gta_version": "GTA V 1.57",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00419",
+              "activar_con": "",
+              "descripcion": "Menu mod avanzado. Compatible CUSA00419 y CUSA00411. GTA V 1.57.",
+              "url": "",
+              "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
+              "instalado": false,
+              "archivo": "synapse_157.sprx"
+            },
+            {
+              "id": "cyprus_157_usa",
+              "nombre": "Cyprus",
+              "version": "1.57",
+              "gta_version": "GTA V 1.57",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00419",
+              "activar_con": "",
+              "descripcion": "Menu completo con builds para 1.53, 1.54, 1.55 y 1.57. Compatible USA y EUR.",
+              "url": "",
+              "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
+              "instalado": false,
+              "archivo": "cyprus_157.sprx"
+            },
+            {
+              "id": "serendipity_157_usa",
+              "nombre": "Serendipity",
+              "version": "1.57",
+              "gta_version": "GTA V 1.57",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00419",
+              "activar_con": "",
+              "descripcion": "Paquete completo. Compatible CUSA00419 y CUSA00411. GTA V 1.57.",
+              "url": "",
+              "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
+              "instalado": false,
+              "archivo": "serendipity_157.sprx"
+            },
+            {
+              "id": "expulsion_v7_usa",
+              "nombre": "Expulsion v7.0",
+              "version": "7.0",
+              "gta_version": "GTA V 1.57",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00419",
+              "activar_con": "",
+              "descripcion": "Version 7.0 del menu Expulsion. Compatible USA y EUR. GTA V 1.57.",
+              "url": "",
+              "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
+              "instalado": false,
+              "archivo": "expulsion_v7.sprx"
+            },
+            {
+              "id": "lester_v2_usa",
+              "nombre": "Lester SPRX V2",
+              "version": "2.0",
+              "gta_version": "GTA V 1.57",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00419",
+              "activar_con": "",
+              "descripcion": "LESTER SPRX V2 por XlesterX. Config incluida para CUSA00419 (USA). GTA V 1.57.",
+              "url": "",
+              "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
+              "instalado": false,
+              "archivo": "lester_v2_419.sprx"
+            },
+            {
+              "id": "beach_157_usa",
+              "nombre": "Beach Menu",
+              "version": "1.57",
+              "gta_version": "GTA V 1.57 / 1.56",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00419",
+              "activar_con": "",
+              "descripcion": "Menu popular con soporte para multiples versiones: 1.46, 1.48, 1.52, 1.53, 1.56, 1.57. Compatible USA y EUR.",
+              "url": "",
+              "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
+              "instalado": false,
+              "archivo": "beach_157.sprx"
+            },
+            {
+              "id": "scorpion_v12_usa",
+              "nombre": "Scorpion v1.2b",
+              "version": "1.2b",
+              "gta_version": "GTA V 1.00 / 1.38 / 1.43 / 1.46 / 1.48 / 1.49 / 1.50",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00419",
+              "activar_con": "",
+              "descripcion": "Multi-version: elige el build que coincida con tu version del juego. Compatible USA y EUR.",
+              "url": "",
+              "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
+              "instalado": false,
+              "archivo": "scorpion_v12b.sprx"
+            },
+            {
+              "id": "oxagon_153_usa",
+              "nombre": "Oxagon Full v1.0",
+              "version": "1.0",
+              "gta_version": "GTA V 1.53",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00419",
+              "activar_con": "",
+              "descripcion": "Oxagon Full para GTA V 1.53 en CUSA00419 (USA). Version 1.56 disponible para EUR.",
+              "url": "",
+              "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
+              "instalado": false,
+              "archivo": "oxagon_full_153.sprx"
             },
             {
               "id": "hempus_172_usa",
@@ -92,11 +242,95 @@
               "tipo": "prx",
               "plugin_cusa": "CUSA00411",
               "activar_con": "L1 + D-Pad Derecha",
-              "descripcion": "Mod menu Story Mode hecho especificamente para GoldenHEN Plugin Loader. Version EUR del juego. FW 13.02.",
+              "descripcion": "Mod menu Story Mode hecho para GoldenHEN Plugin Loader. Version EUR. FW 13.02.",
               "url": "https://github.com/aleksa2137/GTA5-PS4-ModMenu/releases/download/v1.0.0/gtav_menu.prx",
               "fuente": "https://github.com/aleksa2137/GTA5-PS4-ModMenu",
               "instalado": false,
               "archivo": "gtav_menu_eur.prx"
+            },
+            {
+              "id": "velora_157_eur",
+              "nombre": "Velora Menu 1.5 (EUR)",
+              "version": "1.5",
+              "gta_version": "GTA V 1.57",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00411",
+              "activar_con": "",
+              "descripcion": "Version EUR. Compatible con CUSA00411. GTA V 1.57.",
+              "url": "",
+              "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
+              "instalado": false,
+              "archivo": "velora_1.5_eur.sprx"
+            },
+            {
+              "id": "crystalis_157_eur",
+              "nombre": "Crystalis (EUR)",
+              "version": "1.57",
+              "gta_version": "GTA V 1.57",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00411",
+              "activar_con": "",
+              "descripcion": "Version EUR CUSA00411. GTA V 1.57.",
+              "url": "",
+              "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
+              "instalado": false,
+              "archivo": "crystalis_157_eur.sprx"
+            },
+            {
+              "id": "synapse_157_eur",
+              "nombre": "Synapse (EUR)",
+              "version": "1.57",
+              "gta_version": "GTA V 1.57",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00411",
+              "activar_con": "",
+              "descripcion": "Version EUR CUSA00411. GTA V 1.57.",
+              "url": "",
+              "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
+              "instalado": false,
+              "archivo": "synapse_157_eur.sprx"
+            },
+            {
+              "id": "cyprus_157_eur",
+              "nombre": "Cyprus (EUR)",
+              "version": "1.57",
+              "gta_version": "GTA V 1.57",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00411",
+              "activar_con": "",
+              "descripcion": "Version EUR CUSA00411. GTA V 1.57.",
+              "url": "",
+              "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
+              "instalado": false,
+              "archivo": "cyprus_157_eur.sprx"
+            },
+            {
+              "id": "expulsion_v7_eur",
+              "nombre": "Expulsion v7.0 (EUR)",
+              "version": "7.0",
+              "gta_version": "GTA V 1.57",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00411",
+              "activar_con": "",
+              "descripcion": "Version EUR CUSA00411. GTA V 1.57.",
+              "url": "",
+              "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
+              "instalado": false,
+              "archivo": "expulsion_v7_eur.sprx"
+            },
+            {
+              "id": "lester_v2_eur",
+              "nombre": "Lester SPRX V2 (EUR)",
+              "version": "2.0",
+              "gta_version": "GTA V 1.57",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA00411",
+              "activar_con": "",
+              "descripcion": "LESTER SPRX V2. Config incluida para CUSA00411 (EUR). GTA V 1.57.",
+              "url": "",
+              "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
+              "instalado": false,
+              "archivo": "lester_v2_411.sprx"
             },
             {
               "id": "hempus_172_eur",
@@ -106,41 +340,27 @@
               "tipo": "sprx",
               "plugin_cusa": "CUSA00411",
               "activar_con": "L3 + R1",
-              "descripcion": "God Mode, dinero, vehiculos, clima. FW 13.52. Version EUR. Descarga manual via fuente.",
+              "descripcion": "Version EUR. FW 13.52. Descarga manual via fuente.",
               "url": "",
               "fuente": "https://xhardhempus.net/gta-5-ps4-mod-menu-hempus-gta-5-mods/",
               "instalado": false,
               "archivo": "hempus_172_eur.sprx"
-            },
-            {
-              "id": "deadly_172_eur",
-              "nombre": "Deadly 1.72 (EUR)",
-              "version": "1.72",
-              "gta_version": "GTA V 1.72 / FW 13.52",
-              "tipo": "sprx",
-              "plugin_cusa": "CUSA00411",
-              "activar_con": "",
-              "descripcion": "Mod menu popular. FW 13.52. Version EUR.",
-              "url": "",
-              "fuente": "https://xhardhempus.net/gta-5-ps4-mod-menu-deadly-gta-5-mods/",
-              "instalado": false,
-              "archivo": "deadly_172_eur.sprx"
             }
           ]
         },
         "JPN": {
           "cusa": "CUSA00419",
-          "nota": "Japon usa el mismo CUSA que USA en GTA V. Verifica tu version antes de instalar.",
+          "nota": "Japon usa el mismo CUSA que USA en GTA V.",
           "mods": [
             {
               "id": "lotus_148_jpn",
               "nombre": "Lotus Menu (JPN/AS)",
-              "version": "latest",
+              "version": "1.48",
               "gta_version": "GTA V 1.48",
               "tipo": "sprx",
               "plugin_cusa": "CUSA00419",
               "activar_con": "R1 + Square",
-              "descripcion": "Mismo mod que USA. GTA V en Japon/Asia usa CUSA00419. Verifica con el codigo de tu disco/digital.",
+              "descripcion": "GTA V en Japon/Asia usa CUSA00419. Mismo archivo que USA.",
               "url": "https://github.com/illusion0001/PS4-GTAV-Lotus-SPRX-Release/releases/latest/download/gtaPayload_148.sprx",
               "fuente": "https://github.com/illusion0001/PS4-GTAV-Lotus-SPRX-Release",
               "instalado": false,
@@ -166,11 +386,67 @@
               "tipo": "sprx",
               "plugin_cusa": "CUSA08519",
               "activar_con": "R1 + Square",
-              "descripcion": "Mod menu para RDR2 en PS4. Por 0x199, portado a GoldenHEN por illusion0001. Requires RDR2 update 1.29 o 1.32.",
+              "descripcion": "Mod menu para RDR2 en PS4. Por illusion0001. Requiere RDR2 update 1.29 o 1.32. GoldenHEN 2.3+.",
               "url": "https://github.com/illusion0001/PS4-RDR2-Havana-Mod-Menu-Releases/releases/latest/download/rdr3Payload_132.sprx",
               "fuente": "https://github.com/illusion0001/PS4-RDR2-Havana-Mod-Menu-Releases",
               "instalado": false,
               "archivo": "rdr3Payload_132.sprx"
+            },
+            {
+              "id": "havana_rdr2_129_usa",
+              "nombre": "Havana Mod Menu (1.29)",
+              "version": "1.20",
+              "gta_version": "RDR2 1.29",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA08519",
+              "activar_con": "R1 + Square",
+              "descripcion": "Version para RDR2 1.29. Por illusion0001.",
+              "url": "https://github.com/illusion0001/PS4-RDR2-Havana-Mod-Menu-Releases/releases/latest/download/rdr3Payload_129.sprx",
+              "fuente": "https://github.com/illusion0001/PS4-RDR2-Havana-Mod-Menu-Releases",
+              "instalado": false,
+              "archivo": "rdr3Payload_129.sprx"
+            },
+            {
+              "id": "acehigh_rdr2_usa",
+              "nombre": "Ace-High v1.1",
+              "version": "1.1",
+              "gta_version": "RDR2 1.32",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA08519",
+              "activar_con": "",
+              "descripcion": "Mod menu RDR2 1.32. CUSA08519 (USA) y CUSA03041. GoldenHEN Plugin Loader requerido. Solo single-player.",
+              "url": "https://github.com/BigmanModz420/Ace-High/releases/download/v1.1/Ace-High.prx",
+              "fuente": "https://github.com/BigmanModz420/Ace-High",
+              "instalado": false,
+              "archivo": "Ace-High.prx"
+            },
+            {
+              "id": "sheriff_rdr2_usa",
+              "nombre": "Sheriff Menu 1.32",
+              "version": "1.32",
+              "gta_version": "RDR2 1.32",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA08519",
+              "activar_con": "",
+              "descripcion": "Menu mod para RDR2 1.32. Compatible CUSA08519 y CUSA03041.",
+              "url": "",
+              "fuente": "https://whatwhatboy.com/console/mods/ps4/rdr2/",
+              "instalado": false,
+              "archivo": "sheriff_132.sprx"
+            },
+            {
+              "id": "north_rdr2_usa",
+              "nombre": "North Beta",
+              "version": "0.1.1",
+              "gta_version": "RDR2 1.29",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA08519",
+              "activar_con": "",
+              "descripcion": "North Beta para RDR2 1.29. Compatible CUSA08519 y CUSA03041.",
+              "url": "",
+              "fuente": "https://whatwhatboy.com/console/mods/ps4/rdr2/",
+              "instalado": false,
+              "archivo": "NorthBeta011.sprx"
             }
           ]
         },
@@ -185,16 +461,527 @@
               "tipo": "sprx",
               "plugin_cusa": "CUSA08529",
               "activar_con": "R1 + Square",
-              "descripcion": "Mod menu para RDR2 en PS4 EUR. R1+Square para abrir. Verifica tu version del juego.",
+              "descripcion": "Version EUR. Verifica tu version del juego.",
               "url": "https://github.com/illusion0001/PS4-RDR2-Havana-Mod-Menu-Releases/releases/latest/download/rdr3Payload_132.sprx",
               "fuente": "https://github.com/illusion0001/PS4-RDR2-Havana-Mod-Menu-Releases",
               "instalado": false,
               "archivo": "rdr3Payload_132_eur.sprx"
+            },
+            {
+              "id": "acehigh_rdr2_eur",
+              "nombre": "Ace-High v1.1 (EUR)",
+              "version": "1.1",
+              "gta_version": "RDR2 1.32",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA08529",
+              "activar_con": "",
+              "descripcion": "Mod menu RDR2 1.32. Version EUR.",
+              "url": "https://github.com/BigmanModz420/Ace-High/releases/download/v1.1/Ace-High.prx",
+              "fuente": "https://github.com/BigmanModz420/Ace-High",
+              "instalado": false,
+              "archivo": "Ace-High_eur.prx"
             }
           ]
         },
         "JPN": {
           "cusa": "CUSA08519",
+          "mods": [
+            {
+              "id": "havana_rdr2_jpn",
+              "nombre": "Havana Mod Menu (JPN)",
+              "version": "1.20",
+              "gta_version": "RDR2 1.32",
+              "tipo": "sprx",
+              "plugin_cusa": "CUSA08519",
+              "activar_con": "R1 + Square",
+              "descripcion": "RDR2 JPN/AS usa CUSA08519.",
+              "url": "https://github.com/illusion0001/PS4-RDR2-Havana-Mod-Menu-Releases/releases/latest/download/rdr3Payload_132.sprx",
+              "fuente": "https://github.com/illusion0001/PS4-RDR2-Havana-Mod-Menu-Releases",
+              "instalado": false,
+              "archivo": "rdr3Payload_132_jpn.sprx"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gow_ragnarok",
+      "nombre": "God of War Ragnarök",
+      "icon": "⚡",
+      "regiones": {
+        "USA": {
+          "cusa": "CUSA34384",
+          "mods": [
+            {
+              "id": "gow_rag_cheats_usa",
+              "nombre": "GoldHEN Cheats PKG",
+              "version": "06.00 / 06.03",
+              "gta_version": "GoW Ragnarök v06.00–06.03",
+              "tipo": "pkg",
+              "plugin_cusa": "CUSA34384",
+              "activar_con": "L1 + L2 + R1 + R2",
+              "descripcion": "PKG de cheats para God of War Ragnarok. Incluye Vida infinita, Rabia de Espartano infinita, XP rapido. Instalar via Package Installer. CUSA34384 / CUSA34386 / CUSA34388 / CUSA34390.",
+              "url": "",
+              "fuente": "https://github.com/chronoss09/GoldHen-Cheats-PKG/releases/tag/v24.11.24",
+              "instalado": false,
+              "archivo": "CUSA34384_06.00.pkg"
+            }
+          ]
+        },
+        "EUR": {
+          "cusa": "CUSA34386",
+          "mods": [
+            {
+              "id": "gow_rag_cheats_eur",
+              "nombre": "GoldHEN Cheats PKG (EUR)",
+              "version": "06.00",
+              "gta_version": "GoW Ragnarök v06.00",
+              "tipo": "pkg",
+              "plugin_cusa": "CUSA34386",
+              "activar_con": "L1 + L2 + R1 + R2",
+              "descripcion": "PKG de cheats version EUR. Instalar via Package Installer.",
+              "url": "",
+              "fuente": "https://github.com/chronoss09/GoldHen-Cheats-PKG/releases/tag/v24.11.24",
+              "instalado": false,
+              "archivo": "CUSA34386_06.00.pkg"
+            }
+          ]
+        },
+        "JPN": {
+          "cusa": "CUSA34388",
+          "mods": []
+        }
+      }
+    },
+    {
+      "id": "eldenring",
+      "nombre": "Elden Ring",
+      "icon": "💀",
+      "regiones": {
+        "USA": {
+          "cusa": "CUSA18723",
+          "mods": [
+            {
+              "id": "eldenring_cheats_usa",
+              "nombre": "GoldHEN Cheats PKG",
+              "version": "01.20 / 01.22",
+              "gta_version": "Elden Ring v01.20–v01.22",
+              "tipo": "pkg",
+              "plugin_cusa": "CUSA18723",
+              "activar_con": "L1 + L2 + R1 + R2",
+              "descripcion": "PKG de cheats para Elden Ring incluyendo Shadow of the Erdtree DLC. Runas infinitas, HP infinito, FP infinito. Descarga desde fuente.",
+              "url": "",
+              "fuente": "https://github.com/chronoss09/GoldHen-Cheats-PKG/releases/tag/v23.08.25",
+              "instalado": false,
+              "archivo": "CUSA18723_01.22.pkg"
+            },
+            {
+              "id": "eldenring_erdtree_usa",
+              "nombre": "GoldHEN Cheats PKG (Shadow DLC)",
+              "version": "01.20",
+              "gta_version": "Elden Ring Nightreign v01.10",
+              "tipo": "pkg",
+              "plugin_cusa": "CUSA50617",
+              "activar_con": "L1 + L2 + R1 + R2",
+              "descripcion": "Cheats para Elden Ring Nightreign. CUSA50617 / CUSA50615.",
+              "url": "",
+              "fuente": "https://github.com/chronoss09/GoldHen-Cheats-PKG/releases/tag/v23.08.25",
+              "instalado": false,
+              "archivo": "CUSA50617_01.10.pkg"
+            }
+          ]
+        },
+        "EUR": {
+          "cusa": "CUSA28863",
+          "mods": [
+            {
+              "id": "eldenring_cheats_eur",
+              "nombre": "GoldHEN Cheats PKG (EUR)",
+              "version": "01.20",
+              "gta_version": "Elden Ring v01.20",
+              "tipo": "pkg",
+              "plugin_cusa": "CUSA28863",
+              "activar_con": "L1 + L2 + R1 + R2",
+              "descripcion": "Version EUR. Descargar desde fuente.",
+              "url": "",
+              "fuente": "https://github.com/chronoss09/GoldHen-Cheats-PKG/releases/tag/v23.08.25",
+              "instalado": false,
+              "archivo": "CUSA28863_01.20.pkg"
+            }
+          ]
+        },
+        "JPN": {
+          "cusa": "CUSA18723",
+          "mods": []
+        }
+      }
+    },
+    {
+      "id": "darksouls3",
+      "nombre": "Dark Souls III",
+      "icon": "🔥",
+      "regiones": {
+        "USA": {
+          "cusa": "CUSA03388",
+          "mods": [
+            {
+              "id": "ds3_cheats_usa",
+              "nombre": "GoldHEN Cheats PKG",
+              "version": "01.15",
+              "gta_version": "Dark Souls 3 v01.15",
+              "tipo": "pkg",
+              "plugin_cusa": "CUSA03388",
+              "activar_con": "L1 + L2 + R1 + R2",
+              "descripcion": "PKG de cheats para Dark Souls 3. Almas infinitas, HP infinito. Instalar via Package Installer.",
+              "url": "",
+              "fuente": "https://github.com/chronoss09/GoldHen-Cheats-PKG/releases/tag/v24.03.25",
+              "instalado": false,
+              "archivo": "CUSA03388_01.15.pkg"
+            }
+          ]
+        },
+        "EUR": {
+          "cusa": "CUSA03388",
+          "mods": [
+            {
+              "id": "ds3_cheats_eur",
+              "nombre": "GoldHEN Cheats PKG (EUR)",
+              "version": "01.15",
+              "gta_version": "Dark Souls 3 v01.15",
+              "tipo": "pkg",
+              "plugin_cusa": "CUSA03388",
+              "activar_con": "L1 + L2 + R1 + R2",
+              "descripcion": "Version EUR. Cheats para DS3.",
+              "url": "",
+              "fuente": "https://github.com/chronoss09/GoldHen-Cheats-PKG/releases/tag/v24.03.25",
+              "instalado": false,
+              "archivo": "CUSA03388_01.15_eur.pkg"
+            }
+          ]
+        },
+        "JPN": {
+          "cusa": "CUSA03388",
+          "mods": []
+        }
+      }
+    },
+    {
+      "id": "sekiro",
+      "nombre": "Sekiro: Shadows Die Twice",
+      "icon": "🗡️",
+      "regiones": {
+        "USA": {
+          "cusa": "CUSA13910",
+          "mods": [
+            {
+              "id": "sekiro_cheats_usa",
+              "nombre": "GoldHEN Cheats PKG",
+              "version": "01.06",
+              "gta_version": "Sekiro v01.06",
+              "tipo": "pkg",
+              "plugin_cusa": "CUSA13910",
+              "activar_con": "L1 + L2 + R1 + R2",
+              "descripcion": "PKG cheats para Sekiro. Sen infinito, HP infinito, XP rapido.",
+              "url": "",
+              "fuente": "https://github.com/chronoss09/GoldHen-Cheats-PKG/releases/tag/v24.04.25",
+              "instalado": false,
+              "archivo": "CUSA13910_01.06.pkg"
+            }
+          ]
+        },
+        "EUR": {
+          "cusa": "CUSA13910",
+          "mods": []
+        },
+        "JPN": {
+          "cusa": "CUSA13910",
+          "mods": []
+        }
+      }
+    },
+    {
+      "id": "doom2016",
+      "nombre": "DOOM (2016)",
+      "icon": "👹",
+      "regiones": {
+        "USA": {
+          "cusa": "CUSA02085",
+          "mods": [
+            {
+              "id": "doom_cheats_usa",
+              "nombre": "GoldHEN Cheats PKG",
+              "version": "01.12",
+              "gta_version": "DOOM v01.12",
+              "tipo": "pkg",
+              "plugin_cusa": "CUSA02085",
+              "activar_con": "L1 + L2 + R1 + R2",
+              "descripcion": "PKG cheats para DOOM 2016. Vida infinita, municion infinita, creditos infinitos. Convertido especialmente para PS4.",
+              "url": "",
+              "fuente": "https://github.com/chronoss09/GoldHen-Cheats-PKG/releases/tag/v24.04.25",
+              "instalado": false,
+              "archivo": "CUSA02085_01.12.pkg"
+            }
+          ]
+        },
+        "EUR": {
+          "cusa": "CUSA02085",
+          "mods": []
+        },
+        "JPN": {
+          "cusa": "CUSA02085",
+          "mods": []
+        }
+      }
+    },
+    {
+      "id": "uncharted4",
+      "nombre": "Uncharted 4",
+      "icon": "🗺️",
+      "regiones": {
+        "USA": {
+          "cusa": "CUSA00918",
+          "mods": [
+            {
+              "id": "uc4_cheats_usa",
+              "nombre": "GoldHEN Cheats PKG",
+              "version": "01.32",
+              "gta_version": "Uncharted 4 v01.32",
+              "tipo": "pkg",
+              "plugin_cusa": "CUSA00918",
+              "activar_con": "L1 + L2 + R1 + R2",
+              "descripcion": "PKG cheats para Uncharted 4. Balas infinitas, granadas infinitas.",
+              "url": "",
+              "fuente": "https://github.com/chronoss09/GoldHen-Cheats-PKG/releases/tag/v18.12.24",
+              "instalado": false,
+              "archivo": "CUSA00918_01.32.pkg"
+            }
+          ]
+        },
+        "EUR": {
+          "cusa": "CUSA00918",
+          "mods": []
+        },
+        "JPN": {
+          "cusa": "CUSA00918",
+          "mods": []
+        }
+      }
+    },
+    {
+      "id": "cod_mw",
+      "nombre": "Call of Duty: Modern Warfare",
+      "icon": "🔫",
+      "regiones": {
+        "USA": {
+          "cusa": "CUSA15280",
+          "mods": [
+            {
+              "id": "mw_cheats_usa",
+              "nombre": "GoldHEN Cheats PKG",
+              "version": "01.67",
+              "gta_version": "Modern Warfare v01.67",
+              "tipo": "pkg",
+              "plugin_cusa": "CUSA15280",
+              "activar_con": "L1 + L2 + R1 + R2",
+              "descripcion": "PKG cheats para CoD Modern Warfare. Solo modo campaña offline.",
+              "url": "",
+              "fuente": "https://github.com/chronoss09/GoldHen-Cheats-PKG/releases/tag/v24.03.25",
+              "instalado": false,
+              "archivo": "CUSA15280_01.67.pkg"
+            }
+          ]
+        },
+        "EUR": {
+          "cusa": "CUSA15280",
+          "mods": []
+        },
+        "JPN": {
+          "cusa": "CUSA15280",
+          "mods": []
+        }
+      }
+    },
+    {
+      "id": "ac_origins",
+      "nombre": "Assassin's Creed Origins",
+      "icon": "🏺",
+      "regiones": {
+        "USA": {
+          "cusa": "CUSA05855",
+          "mods": [
+            {
+              "id": "aco_cheats_usa",
+              "nombre": "GoldHEN Cheats PKG",
+              "version": "01.60",
+              "gta_version": "AC Origins v01.60",
+              "tipo": "pkg",
+              "plugin_cusa": "CUSA05855",
+              "activar_con": "L1 + L2 + R1 + R2",
+              "descripcion": "PKG cheats para Assassin's Creed Origins. Deben incluir HP, Habilidades, XP.",
+              "url": "",
+              "fuente": "https://github.com/chronoss09/GoldHen-Cheats-PKG/releases/tag/v27.05.25",
+              "instalado": false,
+              "archivo": "CUSA05855_01.60.pkg"
+            }
+          ]
+        },
+        "EUR": {
+          "cusa": "CUSA05855",
+          "mods": []
+        },
+        "JPN": {
+          "cusa": "CUSA05855",
+          "mods": []
+        }
+      }
+    },
+    {
+      "id": "minecraft",
+      "nombre": "Minecraft",
+      "icon": "⛏️",
+      "regiones": {
+        "USA": {
+          "cusa": "CUSA00265",
+          "mods": [
+            {
+              "id": "minecraft_cheats_usa",
+              "nombre": "GoldHEN Cheats PKG",
+              "version": "01.95",
+              "gta_version": "Minecraft v01.95",
+              "tipo": "pkg",
+              "plugin_cusa": "CUSA00265",
+              "activar_con": "L1 + L2 + R1 + R2",
+              "descripcion": "PKG cheats para Minecraft. Items infinitos y mas. CUSA00265.",
+              "url": "",
+              "fuente": "https://github.com/chronoss09/GoldHen-Cheats-PKG/releases/tag/v27.09.24",
+              "instalado": false,
+              "archivo": "CUSA00265_01.95.pkg"
+            }
+          ]
+        },
+        "EUR": {
+          "cusa": "CUSA00744",
+          "mods": [
+            {
+              "id": "minecraft_cheats_eur",
+              "nombre": "GoldHEN Cheats PKG (EUR)",
+              "version": "01.95",
+              "gta_version": "Minecraft v01.95",
+              "tipo": "pkg",
+              "plugin_cusa": "CUSA00744",
+              "activar_con": "L1 + L2 + R1 + R2",
+              "descripcion": "PKG cheats para Minecraft EUR. CUSA00744.",
+              "url": "",
+              "fuente": "https://github.com/chronoss09/GoldHen-Cheats-PKG/releases/tag/v27.09.24",
+              "instalado": false,
+              "archivo": "CUSA00744_01.95.pkg"
+            }
+          ]
+        },
+        "JPN": {
+          "cusa": "CUSA00265",
+          "mods": []
+        }
+      }
+    },
+    {
+      "id": "ghost_tsushima",
+      "nombre": "Ghost of Tsushima",
+      "icon": "🌸",
+      "regiones": {
+        "USA": {
+          "cusa": "CUSA13233",
+          "mods": [
+            {
+              "id": "got_cheats_usa",
+              "nombre": "GoldHEN Cheats PKG",
+              "version": "02.18",
+              "gta_version": "Ghost of Tsushima v02.18",
+              "tipo": "pkg",
+              "plugin_cusa": "CUSA13233",
+              "activar_con": "L1 + L2 + R1 + R2",
+              "descripcion": "PKG cheats para Ghost of Tsushima. HP, Resolucion, Habilidades.",
+              "url": "",
+              "fuente": "https://github.com/chronoss09/GoldHen-Cheats-PKG/releases/tag/v27.10.24",
+              "instalado": false,
+              "archivo": "CUSA13233_02.18.pkg"
+            }
+          ]
+        },
+        "EUR": {
+          "cusa": "CUSA13233",
+          "mods": []
+        },
+        "JPN": {
+          "cusa": "CUSA13233",
+          "mods": []
+        }
+      }
+    },
+    {
+      "id": "dmc5",
+      "nombre": "Devil May Cry 5",
+      "icon": "😈",
+      "regiones": {
+        "USA": {
+          "cusa": "CUSA08161",
+          "mods": [
+            {
+              "id": "dmc5_cheats_usa",
+              "nombre": "GoldHEN Cheats PKG",
+              "version": "01.10",
+              "gta_version": "DMC5 Deluxe v01.10",
+              "tipo": "pkg",
+              "plugin_cusa": "CUSA08161",
+              "activar_con": "L1 + L2 + R1 + R2",
+              "descripcion": "PKG cheats para Devil May Cry 5 Deluxe Edition. Orbe Rojo infinito, estilo S.",
+              "url": "",
+              "fuente": "https://github.com/chronoss09/GoldHen-Cheats-PKG/releases/tag/v23.02.25",
+              "instalado": false,
+              "archivo": "CUSA08161_01.10.pkg"
+            }
+          ]
+        },
+        "EUR": {
+          "cusa": "CUSA08161",
+          "mods": []
+        },
+        "JPN": {
+          "cusa": "CUSA08161",
+          "mods": []
+        }
+      }
+    },
+    {
+      "id": "dyinglight2",
+      "nombre": "Dying Light 2",
+      "icon": "🧟",
+      "regiones": {
+        "USA": {
+          "cusa": "CUSA12555",
+          "mods": [
+            {
+              "id": "dl2_cheats_usa",
+              "nombre": "GoldHEN Cheats PKG",
+              "version": "01.61",
+              "gta_version": "Dying Light 2 v01.61",
+              "tipo": "pkg",
+              "plugin_cusa": "CUSA12555",
+              "activar_con": "L1 + L2 + R1 + R2",
+              "descripcion": "PKG cheats para Dying Light 2 Stay Human. HP, resistencia, crafteo.",
+              "url": "",
+              "fuente": "https://github.com/chronoss09/GoldHen-Cheats-PKG/releases/tag/v27.05.25",
+              "instalado": false,
+              "archivo": "CUSA12555_01.61.pkg"
+            }
+          ]
+        },
+        "EUR": {
+          "cusa": "CUSA12555",
+          "mods": []
+        },
+        "JPN": {
+          "cusa": "CUSA12555",
           "mods": []
         }
       }
