@@ -1,0 +1,51 @@
+name: Build PS4 PKG
+on:
+  push:
+    paths: ['ps4-app/**', 'catalog.json', '.github/workflows/build-pkg.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencias
+        run: sudo apt-get update && sudo apt-get install -y clang lld make unzip wget
+      - name: Descargar OpenOrbis SDK (release oficial)
+        run: |
+          url=$(curl -s https://api.github.com/repos/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/latest \
+                | grep -o '"browser_download_url": *"[^"]*"' | grep -iE 'tar\.gz|zip' | head -1 | cut -d'"' -f4)
+          echo "SDK: $url"
+          wget -q "$url" -O sdk.archive
+          mkdir sdk
+          case "$url" in *.zip) unzip -q sdk.archive -d sdk;; *) tar -xf sdk.archive -C sdk;; esac
+          root=$(dirname "$(find sdk -name link.x | head -1)")
+          echo "OO_PS4_TOOLCHAIN=$GITHUB_WORKSPACE/$root" >> $GITHUB_ENV
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '8.0.x' }
+      - name: Compilar PkgTool.Core si el release no trae binario Linux
+        run: |
+          if [ ! -x "$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core" ]; then
+            git clone --depth 1 https://github.com/maxton/LibOrbisPkg lop
+            sed -i 's/netcoreapp3.0/net8.0/' lop/PkgTool.Core/*.csproj lop/LibOrbisPkg.Core/*.csproj
+            dotnet publish lop/PkgTool.Core -c Release -o pkgtool -p:UseAppHost=false
+            printf '#!/bin/sh\nexec dotnet %s/pkgtool/PkgTool.Core.dll "$@"\n' "$GITHUB_WORKSPACE" > pkgtool.sh
+            chmod +x pkgtool.sh
+            echo "PKGTOOL=$GITHUB_WORKSPACE/pkgtool.sh" >> $GITHUB_ENV
+          fi
+      - name: Generar catalogo + compilar PKG
+        working-directory: ps4-app
+        run: |
+          python3 tools/gen_catalog.py
+          make PKGTOOL="${PKGTOOL:-$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core}"
+          ls -la *.pkg
+      - uses: actions/upload-artifact@v4
+        with: { name: PS4ModManager-pkg, path: ps4-app/*.pkg }
+      - name: Publicar en Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: pkg-latest
+          name: PS4 Mod Manager PKG (ultima build)
+          files: ps4-app/*.pkg
+          prerelease: true

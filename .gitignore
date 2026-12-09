@@ -8,3 +8,5 @@ build/
 *.spec
 .DS_Store
 Thumbs.db
+ps4-app/PS4ModManager/x64/
+*.pkg
