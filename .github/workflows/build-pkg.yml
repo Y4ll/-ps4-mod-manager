@@ -22,12 +22,6 @@ jobs:
           case "$url" in *.zip) unzip -q sdk.archive -d sdk;; *) tar -xf sdk.archive -C sdk;; esac
           root=$(dirname "$(find sdk -name link.x | head -1)")
           echo "OO_PS4_TOOLCHAIN=$GITHUB_WORKSPACE/$root" >> $GITHUB_ENV
-      - name: Diagnostico SDK
-        run: |
-          find "$OO_PS4_TOOLCHAIN" -name '*.prx' | head -20
-          ls "$OO_PS4_TOOLCHAIN" "$OO_PS4_TOOLCHAIN/bin/linux" || true
-          find sdk -path '*samples*' -name Makefile | head -3
-          f=$(find sdk -path '*samples*font*' -name Makefile | head -1); [ -n "$f" ] && sed -n 1,100p "$f" || true
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: '8.0.x' }
       - name: Compilar PkgTool.Core si el release no trae binario Linux
@@ -49,6 +43,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          mkdir -p sce_module
+          cp "$OO_PS4_TOOLCHAIN"/samples/font/sce_module/*.prx sce_module/
+          ls -la sce_module
           python3 tools/gen_catalog.py
           make PKGTOOL="${PKGTOOL:-$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core}"
           ls -la *.pkg
