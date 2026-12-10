@@ -36,6 +36,8 @@ jobs:
           fi
       - name: Generar catalogo + compilar PKG
         working-directory: ps4-app
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 tools/gen_catalog.py
           make PKGTOOL="${PKGTOOL:-$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core}"
