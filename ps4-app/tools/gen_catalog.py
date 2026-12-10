@@ -50,4 +50,5 @@ out += ['static const Mod MODS[] = {'] + mods + ['};', 'static const Game GAMES[
         'static const int N_GAMES = %d;' % len(games)]
 dst = root / "ps4-app" / "PS4ModManager" / "catalog_data.h"
 dst.write_text("\n".join(out) + "\n")
+print("mods con descarga automatica:", sum(1 for x in mods if not x.split('","')[6]==''), "de", len(mods))
 print("OK:", len(games), "juegos/regiones,", len(mods), "mods ->", dst)
