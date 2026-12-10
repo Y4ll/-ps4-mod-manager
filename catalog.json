@@ -56,10 +56,10 @@
               "plugin_cusa": "CUSA00419",
               "activar_con": "",
               "descripcion": "Menu premium con interfaz limpia. Compatible con CUSA00419 y CUSA00411. Version standalone para GTA V 1.57.",
-              "url": "",
+              "url": "https://raw.githubusercontent.com/Speedy-away/whatsite/86d5e810db6b7f9240cf434f17c76514bb70b77e/downloads/ps4/GTA5/157/Velora.sprx",
               "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
               "instalado": false,
-              "archivo": "velora_1.5.sprx"
+              "archivo": "Velora.sprx"
             },
             {
               "id": "crystalis_157_usa",
@@ -98,10 +98,10 @@
               "plugin_cusa": "CUSA00419",
               "activar_con": "",
               "descripcion": "Menu completo con builds para 1.53, 1.54, 1.55 y 1.57. Compatible USA y EUR.",
-              "url": "",
+              "url": "https://raw.githubusercontent.com/Speedy-away/whatsite/86d5e810db6b7f9240cf434f17c76514bb70b77e/downloads/ps4-ps5/gta5-cyprus-1-57/CyprusMenu.prx",
               "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
               "instalado": false,
-              "archivo": "cyprus_157.sprx"
+              "archivo": "CyprusMenu.prx"
             },
             {
               "id": "serendipity_157_usa",
@@ -154,10 +154,10 @@
               "plugin_cusa": "CUSA00419",
               "activar_con": "",
               "descripcion": "Menu popular con soporte para multiples versiones: 1.46, 1.48, 1.52, 1.53, 1.56, 1.57. Compatible USA y EUR.",
-              "url": "",
+              "url": "https://raw.githubusercontent.com/Speedy-away/whatsite/86d5e810db6b7f9240cf434f17c76514bb70b77e/downloads/ps4-ps5/gta5-beach-1-57/BeachMenu157.prx",
               "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
               "instalado": false,
-              "archivo": "beach_157.sprx"
+              "archivo": "BeachMenu157.prx"
             },
             {
               "id": "scorpion_v12_usa",
@@ -257,10 +257,10 @@
               "plugin_cusa": "CUSA00411",
               "activar_con": "",
               "descripcion": "Version EUR. Compatible con CUSA00411. GTA V 1.57.",
-              "url": "",
+              "url": "https://raw.githubusercontent.com/Speedy-away/whatsite/86d5e810db6b7f9240cf434f17c76514bb70b77e/downloads/ps4/GTA5/157/Velora.sprx",
               "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
               "instalado": false,
-              "archivo": "velora_1.5_eur.sprx"
+              "archivo": "Velora.sprx"
             },
             {
               "id": "crystalis_157_eur",
@@ -299,10 +299,10 @@
               "plugin_cusa": "CUSA00411",
               "activar_con": "",
               "descripcion": "Version EUR CUSA00411. GTA V 1.57.",
-              "url": "",
+              "url": "https://raw.githubusercontent.com/Speedy-away/whatsite/86d5e810db6b7f9240cf434f17c76514bb70b77e/downloads/ps4-ps5/gta5-cyprus-1-57/CyprusMenu.prx",
               "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
               "instalado": false,
-              "archivo": "cyprus_157_eur.sprx"
+              "archivo": "CyprusMenu.prx"
             },
             {
               "id": "expulsion_v7_eur",
