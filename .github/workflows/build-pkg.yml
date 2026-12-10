@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Dependencias
-        run: sudo apt-get update && sudo apt-get install -y clang lld make unzip wget
+        run: sudo apt-get update && sudo apt-get install -y clang lld make unzip wget p7zip-full p7zip-rar
       - name: Descargar OpenOrbis SDK (release oficial)
         run: |
           url=$(curl -s https://api.github.com/repos/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/latest \
@@ -34,6 +34,10 @@ jobs:
             chmod +x pkgtool.sh
             echo "PKGTOOL=$GITHUB_WORKSPACE/pkgtool.sh" >> $GITHUB_ENV
           fi
+      - name: Extraer mods comprimidos y alojarlos en la release mods-cache
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 ps4-app/tools/mirror_archives.py
       - name: Generar catalogo + compilar PKG
         working-directory: ps4-app
         env:

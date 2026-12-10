@@ -73,7 +73,8 @@
               "url": "",
               "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
               "instalado": false,
-              "archivo": "crystalis_157.sprx"
+              "archivo": "crystalis_157.sprx",
+              "archive_url": "https://raw.githubusercontent.com/Speedy-away/whatsite/86d5e810db6b7f9240cf434f17c76514bb70b77e/downloads/ps4/GTA5/157/crystalis/Crystalis_SPRX_PS4_1.57.rar"
             },
             {
               "id": "synapse_157_usa",
@@ -87,7 +88,8 @@
               "url": "",
               "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
               "instalado": false,
-              "archivo": "synapse_157.sprx"
+              "archivo": "synapse_157.sprx",
+              "archive_url": "https://raw.githubusercontent.com/Speedy-away/whatsite/86d5e810db6b7f9240cf434f17c76514bb70b77e/downloads/ps4/GTA5/157/synapse/Synapse-PS4-GTA-V-1.57.zip"
             },
             {
               "id": "cyprus_157_usa",
@@ -115,7 +117,8 @@
               "url": "",
               "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
               "instalado": false,
-              "archivo": "serendipity_157.sprx"
+              "archivo": "serendipity_157.sprx",
+              "archive_url": "https://raw.githubusercontent.com/Speedy-away/whatsite/86d5e810db6b7f9240cf434f17c76514bb70b77e/downloads/ps4-ps5/gta5-serendipity-1-57/Serendipity.rar"
             },
             {
               "id": "expulsion_v7_usa",
@@ -129,7 +132,8 @@
               "url": "",
               "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
               "instalado": false,
-              "archivo": "expulsion_v7.sprx"
+              "archivo": "expulsion_v7.sprx",
+              "archive_url": "https://raw.githubusercontent.com/Speedy-away/whatsite/86d5e810db6b7f9240cf434f17c76514bb70b77e/downloads/ps4/GTA5/157/Expulsion_V7.0.zip"
             },
             {
               "id": "lester_v2_usa",
@@ -171,7 +175,8 @@
               "url": "",
               "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
               "instalado": false,
-              "archivo": "scorpion_v12b.sprx"
+              "archivo": "scorpion_v12b.sprx",
+              "archive_url": "https://raw.githubusercontent.com/Speedy-away/whatsite/86d5e810db6b7f9240cf434f17c76514bb70b77e/downloads/ps4-ps5/gta5-scorpion-v1-2b/GTAV-Scorpion-v1.2b.7z"
             },
             {
               "id": "oxagon_153_usa",
@@ -185,7 +190,8 @@
               "url": "",
               "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
               "instalado": false,
-              "archivo": "oxagon_full_153.sprx"
+              "archivo": "oxagon_full_153.sprx",
+              "archive_url": "https://raw.githubusercontent.com/Speedy-away/whatsite/86d5e810db6b7f9240cf434f17c76514bb70b77e/downloads/ps4-ps5/gta5-oxagon-1-56/Oxagon-v1.0.zip"
             },
             {
               "id": "hempus_172_usa",
@@ -274,7 +280,8 @@
               "url": "",
               "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
               "instalado": false,
-              "archivo": "crystalis_157_eur.sprx"
+              "archivo": "crystalis_157_eur.sprx",
+              "archive_url": "https://raw.githubusercontent.com/Speedy-away/whatsite/86d5e810db6b7f9240cf434f17c76514bb70b77e/downloads/ps4/GTA5/157/crystalis/Crystalis_SPRX_PS4_1.57.rar"
             },
             {
               "id": "synapse_157_eur",
@@ -288,7 +295,8 @@
               "url": "",
               "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
               "instalado": false,
-              "archivo": "synapse_157_eur.sprx"
+              "archivo": "synapse_157_eur.sprx",
+              "archive_url": "https://raw.githubusercontent.com/Speedy-away/whatsite/86d5e810db6b7f9240cf434f17c76514bb70b77e/downloads/ps4/GTA5/157/synapse/Synapse-PS4-GTA-V-1.57.zip"
             },
             {
               "id": "cyprus_157_eur",
@@ -316,7 +324,8 @@
               "url": "",
               "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
               "instalado": false,
-              "archivo": "expulsion_v7_eur.sprx"
+              "archivo": "expulsion_v7_eur.sprx",
+              "archive_url": "https://raw.githubusercontent.com/Speedy-away/whatsite/86d5e810db6b7f9240cf434f17c76514bb70b77e/downloads/ps4/GTA5/157/Expulsion_V7.0.zip"
             },
             {
               "id": "lester_v2_eur",
