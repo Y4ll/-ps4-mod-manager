@@ -28,7 +28,7 @@ static const Color BG = {10, 10, 24}, PANEL = {17, 17, 42}, CARD = {24, 24, 53},
 static const Color TXT = {234, 234, 234}, SUB = {130, 130, 170}, GRN = {0, 212, 170}, YEL = {245, 197, 24}, BLU = {74, 158, 255};
 
 static Scene2D *scene;
-static FT_Face fBig, fMid, fSmall;
+static FT_Face fBig, fMid, fSmall, fTiny;
 static int g_pad = -1;
 static unsigned g_prev = 0;
 
@@ -154,67 +154,113 @@ static void drawWrapped(const std::string &s, int x, int y, int cols, int lh, Co
 {
     std::string line; std::istringstream is(s); std::string w;
     while (is >> w) {
-        if (line.size() + w.size() + 1 > (size_t)cols) { text(line, fSmall, x, y, c, bg); y += lh; line.clear(); }
+        if (line.size() + w.size() + 1 > (size_t)cols) { text(line, fTiny, x, y, c, bg); y += lh; line.clear(); }
         line += (line.empty() ? "" : " ") + w;
     }
-    if (!line.empty()) text(line, fSmall, x, y, c, bg);
+    if (!line.empty()) text(line, fTiny, x, y, c, bg);
+}
+
+static const Color ACC = {124, 58, 237}, ACC2 = {167, 139, 250}, DEEP = {38, 20, 92}, CARD2 = {16, 16, 42}, LINE = {28, 28, 61};
+static int autoCount() { int n = 0; for (unsigned i = 0; i < sizeof(MODS) / sizeof(MODS[0]); i++) if (MODS[i].url[0]) n++; return n; }
+static void panel(int x, int y, int w, int h, const char *title, Color bg = PANEL)
+{
+    scene->DrawRectangle(x, y, w, h, LINE);
+    scene->DrawRectangle(x + 2, y + 2, w - 4, h - 4, bg);
+    if (title) text(title, fTiny, x + 22, y + 34, TXT, bg);
 }
 
 static void draw()
 {
+    const Game &g = GAMES[gSel];
+    const Mod &cm = MODS[g.first + mSel];
+    int total = (int)(sizeof(MODS) / sizeof(MODS[0])), autos = autoCount();
     scene->FrameBufferFill(BG);
-    scene->DrawRectangle(0, 0, W, 110, PANEL);
-    text("PS4 MOD MANAGER", fBig, 60, 78, SEL, PANEL);
-    text("GoldHEN  |  plugins.ini automatico  |  v1.0", fSmall, 1200, 70, SUB, PANEL);
 
-    // columna de juegos
-    scene->DrawRectangle(40, 140, 560, 780, PANEL);
-    int shown = 11, gtop = gSel - shown / 2; if (gtop < 0) gtop = 0; if (gtop > N_GAMES - shown) gtop = N_GAMES - shown; if (gtop < 0) gtop = 0;
+    // ---- barra lateral ----
+    scene->DrawRectangle(0, 0, 230, H, PANEL);
+    scene->DrawRectangle(70, 30, 90, 90, ACC);
+    scene->DrawRectangle(78, 38, 74, 74, DEEP);
+    text("PM", fMid, 88, 91, ACC2, DEEP);
+    const char *nav[] = {"Inicio", "Juegos", "Mods", "Descargas", "Instalados", "plugins.ini", "Catalogo", "Ajustes"};
+    for (int i = 0; i < 8; i++) {
+        int y = 160 + i * 62; bool on = i == 0;
+        if (on) { scene->DrawRectangle(16, y, 198, 52, ACC); }
+        text(nav[i], fSmall, 40, y + 36, on ? TXT : SUB, on ? ACC : PANEL);
+    }
+    text("GoldHEN", fTiny, 30, 940, SUB, PANEL);
+    char ab[48]; snprintf(ab, sizeof ab, "%d / %d automaticos", autos, total);
+    text(ab, fTiny, 30, 972, SUB, PANEL);
+    scene->DrawRectangle(30, 990, 170, 8, LINE); scene->DrawRectangle(30, 990, 170 * autos / total, 8, ACC2);
+
+    // ---- cabecera ----
+    text("BIENVENIDO A", fTiny, 260, 40, SUB);
+    text("PS4 Mod Manager", fMid, 260, 86, TXT);
+    scene->DrawRectangle(520, 52, 130, 34, DEEP); text("GoldHEN", fTiny, 538, 78, ACC2, DEEP);
+    scene->DrawRectangle(760, 34, 720, 64, LINE); scene->DrawRectangle(762, 36, 716, 60, PANEL);
+    text("Buscar juegos, mods, versiones...", fSmall, 790, 76, SUB, PANEL);
+    scene->DrawRectangle(1700, 34, 180, 64, DEEP); text("CONECTADA", fTiny, 1722, 74, GRN, DEEP);
+
+    // ---- tarjeta principal (juego seleccionado) ----
+    panel(250, 130, 980, 390, nullptr, DEEP);
+    scene->DrawRectangle(900, 140, 320, 370, Color{70, 28, 140});
+    scene->DrawRectangle(1010, 170, 190, 300, Color{110, 40, 190});
+    scene->DrawRectangle(272, 160, 250, 34, ACC); text("JUEGO SELECCIONADO", fTiny, 286, 186, TXT, ACC);
+    std::string nm = cut(g.name, 22);
+    text(nm, fBig, 276, 272, TXT, DEEP);
+    char sub[96]; snprintf(sub, sizeof sub, "%s  |  %s  |  %d mods", g.cusa, g.region, g.count);
+    text(sub, fSmall, 276, 330, ACC2, DEEP);
+    text("Elige un menu: se descarga por WiFi", fSmall, 276, 388, TXT, DEEP);
+    text("y se instala solo en plugins.ini.", fSmall, 276, 424, TXT, DEEP);
+    scene->DrawRectangle(276, 450, 300, 54, ACC); text("X  INSTALAR MOD", fSmall, 306, 486, TXT, ACC);
+
+    // ---- mis juegos ----
+    panel(1250, 130, 630, 390, "MIS JUEGOS   (L1 / R1)");
+    int shown = 5, gtop = gSel - shown / 2; if (gtop < 0) gtop = 0; if (gtop > N_GAMES - shown) gtop = N_GAMES - shown; if (gtop < 0) gtop = 0;
     for (int i = gtop; i < N_GAMES && i < gtop + shown; i++) {
-        int y = 150 + (i - gtop) * 70;
-        bool s = i == gSel;
-        if (s) scene->DrawRectangle(50, y, 540, 64, SEL);
-        char b[96]; snprintf(b, sizeof b, "%s [%s]", GAMES[i].name, GAMES[i].region);
-        text(cut(b, 30), fMid, 66, y + 42, s ? TXT : SUB, s ? SEL : PANEL);
+        int y = 160 + (i - gtop) * 68; bool s = i == gSel; Color bg = s ? DEEP : PANEL;
+        if (s) { scene->DrawRectangle(1264, y, 602, 62, ACC); scene->DrawRectangle(1267, y + 3, 596, 56, DEEP); }
+        scene->DrawRectangle(1280, y + 10, 72, 42, s ? ACC : LINE);
+        char b[96]; snprintf(b, sizeof b, "%s", cut(GAMES[i].name, 24).c_str());
+        text(b, fSmall, 1370, y + 30, TXT, bg);
+        char c[48]; snprintf(c, sizeof c, "%s  %d mods", GAMES[i].region, GAMES[i].count);
+        text(c, fTiny, 1370, y + 54, SUB, bg);
     }
 
-    // columna de mods
-    const Game &g = GAMES[gSel];
-    scene->DrawRectangle(620, 140, 700, 780, PANEL);
-    int rows = 10; if (mSel < mTop) mTop = mSel; if (mSel >= mTop + rows) mTop = mSel - rows + 1;
+    // ---- mods del juego ----
+    panel(250, 540, 980, 400, "MODS DISPONIBLES   (ARRIBA / ABAJO)");
+    int rows = 6; if (mSel < mTop) mTop = mSel; if (mSel >= mTop + rows) mTop = mSel - rows + 1;
     for (int i = mTop; i < g.count && i < mTop + rows; i++) {
         const Mod &m = MODS[g.first + i];
-        int y = 150 + (i - mTop) * 76; bool s = i == mSel;
-        Color bg = s ? SEL : PANEL;
-        if (s) scene->DrawRectangle(630, y, 680, 70, SEL);
-        text(cut(m.name, 28), fMid, 646, y + 34, TXT, bg);
+        int y = 575 + (i - mTop) * 58; bool s = i == mSel; Color bg = s ? DEEP : PANEL;
+        if (s) { scene->DrawRectangle(264, y, 952, 54, ACC); scene->DrawRectangle(267, y + 3, 946, 48, DEEP); }
         bool inst = exists(destFor(m));
-        text(std::string(m.type) + " v" + m.ver + (inst ? "   [INSTALADO]" : (m.url[0] ? "" : "   [manual]")), fSmall, 646, y + 62, inst ? (s ? TXT : GRN) : (s ? TXT : SUB), bg);
+        text(cut(m.name, 30), fSmall, 288, y + 36, TXT, bg);
+        text(std::string(m.type) + " v" + m.ver, fTiny, 700, y + 34, SUB, bg);
+        if (inst) { scene->DrawRectangle(900, y + 10, 150, 34, GRN); text("INSTALADO", fTiny, 912, y + 34, BG, GRN); }
+        else if (m.url[0]) { text("automatico", fTiny, 905, y + 34, ACC2, bg); }
+        else { scene->DrawRectangle(900, y + 10, 150, 34, YEL); text("manual", fTiny, 934, y + 34, BG, YEL); }
     }
 
-    // detalle
-    scene->DrawRectangle(1340, 140, 540, 780, CARD);
-    const Mod &m = MODS[g.first + mSel];
-    text(cut(m.name, 26), fMid, 1360, 190, TXT, CARD);
-    text(std::string("Tipo: ") + m.type + "   Version: " + m.ver, fSmall, 1360, 240, BLU, CARD);
-    text(std::string("Juego: ") + g.cusa, fSmall, 1360, 280, SUB, CARD);
-    if (m.activate[0]) text(std::string("Activar: ") + m.activate, fSmall, 1360, 320, YEL, CARD);
-    drawWrapped(m.desc, 1360, 380, 38, 34, TXT, CARD);
-    text(isPlugin(m) ? std::string("Destino: ") + cut(PLUGIN_DIR "/", 30) : std::string("Destino: ") + PKG_DIR "/", fSmall, 1360, 850, SUB, CARD);
-    text(cut(m.file, 36), fSmall, 1360, 888, SUB, CARD);
+    // ---- detalle ----
+    panel(1250, 540, 630, 400, "DETALLE DEL MOD");
+    text(cut(cm.name, 24), fMid, 1272, 600, TXT);
+    text(std::string(cm.type) + "  v" + cm.ver + "  |  " + cm.cusa, fTiny, 1272, 636, ACC2);
+    if (cm.activate[0]) text(std::string("Activar: ") + cm.activate, fTiny, 1272, 668, YEL);
+    drawWrapped(cm.desc, 1272, 712, 44, 30, TXT, PANEL);
+    text(std::string("Destino: ") + (isPlugin(cm) ? PLUGIN_DIR "/" : PKG_DIR "/"), fTiny, 1272, 900, SUB);
+    text(cut(cm.file, 40), fTiny, 1272, 926, SUB);
 
-    // barra de estado / progreso
-    scene->DrawRectangle(40, 940, 1840, 90, PANEL);
-    text(cut(status, 96), fSmall, 60, 975, statusCol, PANEL);
+    // ---- estado / descarga ----
+    panel(250, 960, 1630, 86, nullptr);
+    text(cut(status, 100), fSmall, 274, 1000, statusCol, PANEL);
     if (mode == DOWNLOADING) {
         uint64_t d = dl_done(), t = dl_total();
-        int bw = t ? (int)(1800.0 * d / t) : (int)((d / 20000) % 1800);
-        scene->DrawRectangle(60, 995, 1800, 14, CARD);
-        scene->DrawRectangle(60, 995, bw, 14, GRN);
+        int bw = t ? (int)(1500.0 * d / t) : (int)((d / 20000) % 1500);
+        scene->DrawRectangle(274, 1018, 1500, 10, LINE); scene->DrawRectangle(274, 1018, bw, 10, ACC2);
         char b[64]; snprintf(b, sizeof b, "%llu KB", (unsigned long long)(d / 1024));
-        text(b, fSmall, 1700, 975, TXT, PANEL);
+        text(b, fTiny, 1790, 1004, TXT, PANEL);
     }
-    text("D-pad: mover   L1/R1: juego   X: instalar   []: desinstalar   O: cancelar", fSmall, 60, 1068, SUB, BG);
+    text("D-pad: mover   L1/R1: juego   X: instalar   []: desinstalar   O: cancelar", fTiny, 260, 1074, SUB);
 }
 
 // ---------- entrada ----------
@@ -232,7 +278,7 @@ int main()
     if (!scene->Init(0xC000000, 2)) for (;;);
 
     const char *font = "/app0/assets/fonts/Gontserrat-Regular.ttf";
-    if (!scene->InitFont(&fBig, font, 56) || !scene->InitFont(&fMid, font, 34) || !scene->InitFont(&fSmall, font, 26)) for (;;);
+    if (!scene->InitFont(&fBig, font, 56) || !scene->InitFont(&fMid, font, 34) || !scene->InitFont(&fSmall, font, 26) || !scene->InitFont(&fTiny, font, 20)) for (;;);
 
     scePadInit();
     OrbisUserServiceInitializeParams up; up.priority = ORBIS_KERNEL_PRIO_FIFO_LOWEST;
