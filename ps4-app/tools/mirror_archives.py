@@ -19,7 +19,15 @@ for g in cat["juegos"]:
                 try:
                     tmp = pathlib.Path(tempfile.mkdtemp())
                     arc = tmp / "a.bin"
-                    urllib.request.urlretrieve(src, arc)
+                    if "mediafire.com/file" in src:
+                        import re
+                        html = urllib.request.urlopen(urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode("utf-8", "ignore")
+                        direct = re.search(r'https://download[^"\']+mediafire\.com[^"\']+', html)
+                        if not direct: raise RuntimeError("mediafire sin enlace directo")
+                        src_dl = direct.group(0)
+                    else:
+                        src_dl = src
+                    urllib.request.urlretrieve(src_dl, arc)
                     out = tmp / "x"; out.mkdir()
                     subprocess.run(["7z", "x", "-y", f"-o{out}", str(arc)], check=True, capture_output=True)
                     files = [p for p in out.rglob("*") if p.suffix.lower() in (".sprx", ".prx")]

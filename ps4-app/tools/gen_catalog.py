@@ -41,6 +41,7 @@ for g in cat["juegos"]:
         first = len(mods)
         for m in rd["mods"]:
             m = dict(m); m["url"], m["archivo"] = resolve(m, m.get("plugin_cusa") or rd["cusa"])
+            if not m["url"]: print("omitido (sin descarga automatica):", m["nombre"], reg); continue
             mods.append('  {"%s","%s","%s","%s","%s","%s","%s","%s"},' % (
                 a(m["nombre"]), a(m["version"]), a(m["tipo"]), a(m.get("plugin_cusa") or rd["cusa"]),
                 a(m.get("activar_con")), a(m["descripcion"], 230), a(m["url"]), a(m["archivo"])))

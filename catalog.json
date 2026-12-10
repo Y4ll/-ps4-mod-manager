@@ -147,7 +147,8 @@
               "url": "",
               "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
               "instalado": false,
-              "archivo": "lester_v2_419.sprx"
+              "archivo": "lester_v2_419.sprx",
+              "archive_url": "https://www.mediafire.com/file/r1omzh0gcl5wx89/XlesterX+sprx+V2.rar/file"
             },
             {
               "id": "beach_157_usa",
@@ -339,7 +340,8 @@
               "url": "",
               "fuente": "https://whatwhatboy.com/console/mods/ps4/gta5/",
               "instalado": false,
-              "archivo": "lester_v2_411.sprx"
+              "archivo": "lester_v2_411.sprx",
+              "archive_url": "https://www.mediafire.com/file/r1omzh0gcl5wx89/XlesterX+sprx+V2.rar/file"
             },
             {
               "id": "hempus_172_eur",
@@ -441,7 +443,8 @@
               "url": "",
               "fuente": "https://whatwhatboy.com/console/mods/ps4/rdr2/",
               "instalado": false,
-              "archivo": "sheriff_132.sprx"
+              "archivo": "sheriff_132.sprx",
+              "archive_url": "https://raw.githubusercontent.com/Speedy-away/whatsite/86d5e810db6b7f9240cf434f17c76514bb70b77e/downloads/archive/4340f681a21d/RDR2-ModMenu.rar"
             },
             {
               "id": "north_rdr2_usa",
@@ -455,7 +458,8 @@
               "url": "",
               "fuente": "https://whatwhatboy.com/console/mods/ps4/rdr2/",
               "instalado": false,
-              "archivo": "NorthBeta011.sprx"
+              "archivo": "NorthBeta011.sprx",
+              "archive_url": "https://raw.githubusercontent.com/Speedy-away/whatsite/86d5e810db6b7f9240cf434f17c76514bb70b77e/downloads/archive/e224e986af65/NorthBeta011.rar"
             }
           ]
         },
