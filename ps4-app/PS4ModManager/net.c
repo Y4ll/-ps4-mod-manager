@@ -3,12 +3,15 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdint.h>
+#ifndef NO_NET
 #include <orbis/Http.h>
 #include <orbis/Ssl.h>
 #include <orbis/Net.h>
 #include <orbis/Sysmodule.h>
+#endif
 #include "net.h"
 
+#ifndef NO_NET
 #define UA            "Mozilla/5.0 (PLAYSTATION 4; 1.00) PS4ModManager/1.0"
 #define NET_POOL      (16 * 1024)
 #define SSL_POOL      (304 * 1024)
@@ -88,3 +91,9 @@ int dl_step(void)
 uint64_t dl_done(void)  { return g_done; }
 uint64_t dl_total(void) { return g_total; }
 int dl_http_status(void){ return g_status; }
+
+#endif
+#ifdef NO_NET
+int net_init(void){return 0;} int dl_begin(const char*u,const char*d){return 0;} int dl_step(void){return -1;} void dl_abort(void){}
+uint64_t dl_done(void){return 0;} uint64_t dl_total(void){return 0;} int dl_http_status(void){return 0;}
+#endif

@@ -1,11 +1,19 @@
 # PS4 Mod Manager - build con OpenOrbis (necesita OO_PS4_TOOLCHAIN apuntando al release del SDK)
-TITLE       := PS4 Mod Manager
 VERSION     := 1.00
+LIBS        := -lc -lkernel -lc++ -lSceVideoOut -lSceSysmodule -lSceFreeType -lScePad -lSceUserService
+EXTRAFLAGS  := -DGRAPHICS_USES_FONT
+ifdef NONET
+# variante de diagnostico: sin librerias de red enlazadas
+TITLE       := PS4 Mod Manager (sin red)
+TITLE_ID    := MODM00002
+CONTENT_ID  := IV0000-MODM00002_00-PS4MODMANAGER000
+EXTRAFLAGS  += -DNO_NET
+else
+TITLE       := PS4 Mod Manager
 TITLE_ID    := MODM00001
 CONTENT_ID  := IV0000-MODM00001_00-PS4MODMANAGER000
-
-LIBS        := -lc -lkernel -lc++ -lSceVideoOut -lSceSysmodule -lSceFreeType -lScePad -lSceUserService -lSceNet -lSceSsl -lSceHttp
-EXTRAFLAGS  := -DGRAPHICS_USES_FONT
+LIBS        += -lSceNet -lSceSsl -lSceHttp
+endif
 
 ASSETS      := $(wildcard assets/**/*)
 LIBMODULES  := $(wildcard sce_module/*)

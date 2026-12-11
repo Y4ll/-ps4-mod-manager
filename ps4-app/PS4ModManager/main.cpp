@@ -271,22 +271,41 @@ static unsigned readPad()
     return d.buttons;
 }
 
+static int g_fid = 0;
+static void plog(const char *m)
+{
+    FILE *f = fopen("/data/ps4mm.log", "ab"); if (f) { fputs(m, f); fputc('\n', f); fclose(f); }
+}
+// diagnostico en pantalla: n bloques verdes = etapas superadas; rojo = fallo en esa etapa
+static void bars(int n, bool fail)
+{
+    scene->FrameBufferFill(Color{10, 10, 24});
+    for (int i = 0; i < n; i++) scene->DrawRectangle(100 + i * 140, 400, 120, 120, (fail && i == n - 1) ? Color{244, 63, 94} : Color{52, 211, 153});
+    for (int k = 0; k < 2; k++) { scene->SubmitFlip(g_fid); scene->FrameWait(g_fid); scene->FrameBufferSwap(); g_fid++; scene->FrameBufferFill(Color{10, 10, 24}); for (int i = 0; i < n; i++) scene->DrawRectangle(100 + i * 140, 400, 120, 120, (fail && i == n - 1) ? Color{244, 63, 94} : Color{52, 211, 153}); }
+}
+static void halt() { for (;;) usleep(100000); }
+
 int main()
 {
     setvbuf(stdout, NULL, _IONBF, 0);
+    plog("== inicio ==");
     scene = new Scene2D(W, H, 4);
-    if (!scene->Init(0xC000000, 2)) for (;;);
+    if (!scene->Init(0xC000000, 2)) { plog("Init video FALLO"); halt(); }
+    plog("video ok"); bars(1, false);
 
     const char *font = "/app0/assets/fonts/Gontserrat-Regular.ttf";
-    if (!scene->InitFont(&fBig, font, 56) || !scene->InitFont(&fMid, font, 34) || !scene->InitFont(&fSmall, font, 26) || !scene->InitFont(&fTiny, font, 20)) for (;;);
+    if (!scene->InitFont(&fBig, font, 56) || !scene->InitFont(&fMid, font, 34) || !scene->InitFont(&fSmall, font, 26) || !scene->InitFont(&fTiny, font, 20)) { plog("fuentes FALLO"); bars(2, true); halt(); }
+    plog("fuentes ok"); bars(2, false);
 
     scePadInit();
     OrbisUserServiceInitializeParams up; up.priority = ORBIS_KERNEL_PRIO_FIFO_LOWEST;
     sceUserServiceInitialize(&up);
     int uid = 0; sceUserServiceGetInitialUser(&uid);
     g_pad = scePadOpen(uid, 0, 0, NULL);
+    plog(g_pad >= 0 ? "pad ok" : "pad FALLO (se sigue sin control)"); bars(3, g_pad < 0);
 
-    int frameID = 0, hold = 0;
+    int frameID = g_fid, hold = 0;
+    plog("entrando al bucle");
     for (;;) {
         unsigned b = readPad();
         unsigned press = b & ~g_prev;

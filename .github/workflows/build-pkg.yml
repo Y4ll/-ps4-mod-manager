@@ -48,13 +48,17 @@ jobs:
           ls -la sce_module
           python3 tools/gen_catalog.py
           make PKGTOOL="${PKGTOOL:-$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core}"
-          ls -la *.pkg
+          mkdir -p ../out && cp *.pkg ../out/
+          make clean
+          make NONET=1 PKGTOOL="${PKGTOOL:-$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core}"
+          cp *.pkg ../out/
+          ls -la ../out
       - uses: actions/upload-artifact@v4
-        with: { name: PS4ModManager-pkg, path: ps4-app/*.pkg }
+        with: { name: PS4ModManager-pkg, path: out/*.pkg }
       - name: Publicar en Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: pkg-latest
           name: PS4 Mod Manager PKG (ultima build)
-          files: ps4-app/*.pkg
+          files: out/*.pkg
           prerelease: true
