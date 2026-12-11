@@ -146,6 +146,7 @@ static void uninstall()
 // ---------- dibujo ----------
 static void text(const std::string &s, FT_Face f, int x, int y, Color c, Color bg = BG)
 {
+    if (!f) return;   // fuente sin cargar: no dibujar texto en vez de reventar
     scene->DrawText((char *)s.c_str(), f, x, y, bg, c);
 }
 static std::string cut(const std::string &s, size_t n) { return s.size() > n ? s.substr(0, n - 2) + ".." : s; }
@@ -272,9 +273,19 @@ static unsigned readPad()
 }
 
 static int g_fid = 0;
-static void plog(const char *m)
+// Log persistente: abre/escribe/flush/fsync/cierra en cada llamada, asi sobrevive a un cierre
+// inesperado. Prueba varias rutas: /data (FTP) y memorias USB (lo lees directamente en el PC).
+void plog(const char *m)
 {
-    FILE *f = fopen("/data/ps4mm.log", "ab"); if (f) { fputs(m, f); fputc('\n', f); fclose(f); }
+    static const char *paths[] = { "/data/ps4mm.log", "/mnt/usb0/ps4mm.log", "/mnt/usb1/ps4mm.log" };
+    for (unsigned i = 0; i < sizeof(paths) / sizeof(paths[0]); i++) {
+        FILE *f = fopen(paths[i], "ab");
+        if (!f) continue;
+        fputs(m, f); fputc('\n', f);
+        fflush(f);
+        fsync(fileno(f));
+        fclose(f);
+    }
 }
 // diagnostico en pantalla: n bloques verdes = etapas superadas; rojo = fallo en esa etapa
 static void bars(int n, bool fail)
@@ -288,19 +299,33 @@ static void halt() { for (;;) usleep(100000); }
 int main()
 {
     setvbuf(stdout, NULL, _IONBF, 0);
-    plog("== inicio ==");
+    plog("== inicio == build " __DATE__ " " __TIME__
+#ifdef NO_NET
+         " (sin red)"
+#endif
+    );
     scene = new Scene2D(W, H, 4);
+    plog("Scene2D creado");
     if (!scene->Init(0xC000000, 2)) { plog("Init video FALLO"); halt(); }
-    plog("video ok"); bars(1, false);
+    plog("video ok"); bars(1, false); plog("bars(1) ok");
 
     const char *font = "/app0/assets/fonts/Gontserrat-Regular.ttf";
+    {   // existe el fichero de fuente dentro del PKG?
+        struct stat st; char m[96];
+        snprintf(m, sizeof m, "fuente %s: stat=%d", font, stat(font, &st));
+        plog(m);
+    }
+    plog("cargando fuentes");
     if (!scene->InitFont(&fBig, font, 56) || !scene->InitFont(&fMid, font, 34) || !scene->InitFont(&fSmall, font, 26) || !scene->InitFont(&fTiny, font, 20)) { plog("fuentes FALLO"); bars(2, true); halt(); }
     plog("fuentes ok"); bars(2, false);
 
+    plog("scePadInit");
     scePadInit();
     OrbisUserServiceInitializeParams up; up.priority = ORBIS_KERNEL_PRIO_FIFO_LOWEST;
+    plog("sceUserServiceInitialize");
     sceUserServiceInitialize(&up);
     int uid = 0; sceUserServiceGetInitialUser(&uid);
+    plog("scePadOpen");
     g_pad = scePadOpen(uid, 0, 0, NULL);
     plog(g_pad >= 0 ? "pad ok" : "pad FALLO (se sigue sin control)"); bars(3, g_pad < 0);
 
@@ -331,10 +356,13 @@ int main()
             }
         }
 
-        if (dirty > 0) { draw(); dirty--; }
+        // los primeros cuadros se registran en el log para saber si draw()/flip se cuelgan
+        bool first = (frameID - g_fid) < 3;
+        if (dirty > 0) { if (first) plog("draw() inicio"); draw(); if (first) plog("draw() fin"); dirty--; }
         scene->SubmitFlip(frameID);
         scene->FrameWait(frameID);
         scene->FrameBufferSwap();
+        if (first) plog("cuadro mostrado");
         frameID++;
     }
     return 0;

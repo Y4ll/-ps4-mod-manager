@@ -15,14 +15,33 @@ Scene2D::Scene2D(int w, int h, int pixelDepth)
 	this->depth = pixelDepth;
 	
 	this->frameBufferSize = this->width * this->height * this->depth;
+
+	// IMPORTANTE: `new Scene2D` no pone la memoria a cero. Si el heap reutiliza un bloque liberado
+	// (p.ej. el FILE de un fopen/fclose previo), estos campos traerian basura y
+	// frameBuffers[activeFrameBufferIdx] reventaria (CE-34878-0).
+	this->video = -1;
+	this->directMemOff = 0;
+	this->directMemAllocationSize = 0;
+	this->videoMemSP = 0;
+	this->videoMem = NULL;
+	this->frameBuffers = NULL;
+	this->flipQueue = NULL;
+	this->frameBufferCount = 0;
+	this->activeFrameBufferIdx = 0;
+#ifdef GRAPHICS_USES_FONT
+	this->ftLib = NULL;
+#endif
+	memset(&this->attr, 0, sizeof(this->attr));
 }
 
 bool Scene2D::Init(size_t memSize, int numFrameBuffers)
 {
 	int rc;
 	
+	plog("gfx: sceVideoOutOpen");
 	this->video = sceVideoOutOpen(ORBIS_VIDEO_USER_MAIN, ORBIS_VIDEO_OUT_BUS_MAIN, 0, 0);
 	this->videoMem = NULL;
+	this->activeFrameBufferIdx = 0;
 
 	if (this->video < 0)
 	{
@@ -32,6 +51,7 @@ bool Scene2D::Init(size_t memSize, int numFrameBuffers)
 	
 #ifdef GRAPHICS_USES_FONT
 	// Load freetype
+	plog("gfx: sceSysmoduleLoadModule(FREETYPE_OL)");
 	rc = sceSysmoduleLoadModule(ORBIS_SYSMODULE_FREETYPE_OL);
 
 	if (rc < 0)
@@ -41,6 +61,7 @@ bool Scene2D::Init(size_t memSize, int numFrameBuffers)
 	}
 
 	// Initialize freetype
+	plog("gfx: FT_Init_FreeType");
 	rc = FT_Init_FreeType(&this->ftLib);
 
 	if (rc != 0)
@@ -50,18 +71,21 @@ bool Scene2D::Init(size_t memSize, int numFrameBuffers)
 	}
 #endif
 	
+	plog("gfx: initFlipQueue");
 	if(!initFlipQueue())
 	{
 		DEBUGLOG << "Failed to initialize flip queue: " << std::string(strerror(errno));
 		return false;
 	}
 	
+	plog("gfx: allocateVideoMem");
 	if(!allocateVideoMem(memSize, 0x200000))
 	{
 		DEBUGLOG << "Failed to allocate video memory: " << std::string(strerror(errno));
 		return false;
 	}
 	
+	plog("gfx: allocateFrameBuffers");
 	if(!allocateFrameBuffers(numFrameBuffers))
 	{
 		DEBUGLOG << "Failed to allocate frame buffers: " << std::string(strerror(errno));
@@ -69,6 +93,7 @@ bool Scene2D::Init(size_t memSize, int numFrameBuffers)
 	}
 	
 	sceVideoOutSetFlipRate(this->video, 0);
+	plog("gfx: Init completo");
 	return true;
 }
 
@@ -211,15 +236,25 @@ bool Scene2D::InitFont(FT_Face *face, const char *fontPath, int fontSize)
 {
 	int rc;
 	
+	*face = NULL;
 	rc = FT_New_Face(this->ftLib, fontPath, 0, face);
 	
-	if(rc < 0)
+	// FreeType devuelve 0 = OK y valores POSITIVOS = error (antes `rc < 0` jamas detectaba nada
+	// y la fuente quedaba NULL -> DrawText desreferenciaba un puntero nulo)
+	if(rc != 0 || *face == NULL)
+	{
+		char m[160]; snprintf(m, sizeof m, "gfx: FT_New_Face fallo rc=%d (%s)", rc, fontPath); plog(m);
+		*face = NULL;
 		return false;
+	}
 
 	rc = FT_Set_Pixel_Sizes(*face, 0, fontSize);
 	
-	if(rc < 0)
+	if(rc != 0)
+	{
+		char m[96]; snprintf(m, sizeof m, "gfx: FT_Set_Pixel_Sizes fallo rc=%d", rc); plog(m);
 		return false;
+	}
 	
 	return true;
 }
@@ -232,6 +267,10 @@ void Scene2D::FrameBufferFill(Color color)
 
 void Scene2D::DrawPixel(int x, int y, Color color)
 {
+	// Limites: DrawRectangle/FrameBufferFill llaman aqui sin comprobar nada
+	if (x < 0 || y < 0 || x >= this->width || y >= this->height || this->frameBuffers == NULL)
+		return;
+	
 	// Get pixel location based on pitch
 	int pixel = (y * this->width) + x;
 	
@@ -263,11 +302,15 @@ void Scene2D::DrawText(char *txt, FT_Face face, int startX, int startY, Color bg
 	int xOffset = 0;
 	int yOffset = 0;
 	
+	if (txt == NULL || face == NULL)
+		return;
+	
 	// Get the glyph slot for bitmap and font metrics
 	FT_GlyphSlot slot = face->glyph;
+	size_t txtLen = strlen(txt);
 	
 	// Iterate each character of the text to write to the screen
-	for(int n = 0; n < strlen(txt); n++)
+	for(size_t n = 0; n < txtLen; n++)
 	{
 		FT_UInt glyph_index;
 
@@ -295,12 +338,12 @@ void Scene2D::DrawText(char *txt, FT_Face face, int startX, int startY, Color bg
         }
 
         // Parse and write the bitmap to the frame buffer
-        for (int yPos = 0; yPos < slot->bitmap.rows; yPos++)
+        for (int yPos = 0; yPos < (int)slot->bitmap.rows; yPos++)
         {
-            for (int xPos = 0; xPos < slot->bitmap.width; xPos++)
+            for (int xPos = 0; xPos < (int)slot->bitmap.width; xPos++)
             {
                 // Decode the 8-bit bitmap
-                char pixel = slot->bitmap.buffer[(yPos * slot->bitmap.width) + xPos];
+                unsigned char pixel = slot->bitmap.buffer[(yPos * slot->bitmap.width) + xPos];
 
                 // Get new pixel coordinates to account for the character position and baseline, as well as newlines
                 int x = startX + xPos + xOffset + slot->bitmap_left;

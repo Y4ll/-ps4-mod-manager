@@ -7,6 +7,10 @@
 // Logging stuff
 extern std::stringstream debugLogStream;
 
+// Log persistente a fichero (definido en main.cpp). Escribe y cierra en cada llamada para que
+// sobreviva a un cierre inesperado de la app.
+void plog(const char *msg);
+
 class Log
 {
 public:
