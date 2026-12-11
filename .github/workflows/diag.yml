@@ -1,0 +1,28 @@
+name: Diagnostico PKG
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/diag.yml']
+jobs:
+  diag:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y clang lld make binutils
+      - name: SDK
+        run: |
+          url=$(curl -s https://api.github.com/repos/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/latest | grep -o '"browser_download_url": *"[^"]*"' | grep -iE 'tar\.gz|zip' | head -1 | cut -d'"' -f4)
+          wget -q "$url" -O sdk.archive; mkdir sdk; tar -xf sdk.archive -C sdk
+          root=$(dirname "$(find sdk -name link.x | head -1)")
+          echo "OO_PS4_TOOLCHAIN=$GITHUB_WORKSPACE/$root" >> $GITHUB_ENV
+      - name: Compilar sample font (referencia) y mi app, comparar
+        run: |
+          cd "$OO_PS4_TOOLCHAIN/samples/font" && make eboot.bin 2>&1 | tail -3
+          echo "=== REF dynamic/needed ==="; readelf -d PS4ModManager/x64/Debug/*.elf 2>/dev/null | head -30 || readelf -d x64/Debug/*.elf | head -30
+          ls -la x64/Debug/ eboot.bin 2>/dev/null | head; file eboot.bin
+          cp eboot.bin /tmp/ref_eboot.bin; cp x64/Debug/*.elf /tmp/ref.elf 2>/dev/null || cp font/x64/Debug/*.elf /tmp/ref.elf
+          cd "$GITHUB_WORKSPACE/ps4-app" && mkdir -p sce_module && cp "$OO_PS4_TOOLCHAIN"/samples/font/sce_module/*.prx sce_module/ && python3 tools/gen_catalog.py >/dev/null && make eboot.bin 2>&1 | tail -3
+          cp PS4ModManager/x64/Debug/PS4ModManager.elf /tmp/mine.elf; cp eboot.bin /tmp/mine_eboot.bin
+          for f in ref mine; do echo "=== $f NEEDED / headers ==="; readelf -h /tmp/$f.elf | grep -E "Type|Entry|Machine|OS/ABI"; readelf -d /tmp/$f.elf | grep -E "NEEDED|SONAME|FLAGS|INIT|FINI" ; readelf -lW /tmp/$f.elf | grep -E "LOAD|DYNAMIC|TLS|INTERP|NOTE" ; readelf --dyn-syms /tmp/$f.elf | grep -c UND; done
+          echo "=== UND symbols (mine) ==="; readelf --dyn-syms /tmp/mine.elf | grep UND | awk '{print $8}' | sort | head -80
+          ls -la /tmp/*_eboot.bin; xxd /tmp/ref_eboot.bin | head -4; xxd /tmp/mine_eboot.bin | head -4
